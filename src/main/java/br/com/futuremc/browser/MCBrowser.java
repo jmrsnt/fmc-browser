@@ -173,7 +173,7 @@ public final class MCBrowser {
         if (Rinku.isInitialized()) return true;
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player != null) minecraft.player.displayClientMessage(
-            Component.literal(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text64")), false);
+            Component.literal(net.minecraft.client.resources.language.I18n.get("fmcbrowser.browser.starting")), false);
         return false;
     }
 

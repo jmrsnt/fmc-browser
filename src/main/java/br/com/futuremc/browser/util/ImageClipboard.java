@@ -35,15 +35,15 @@ public final class ImageClipboard {
                 EventQueue.invokeLater(() -> {
                     try {
                         Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new ImageTransfer(image), null);
-                        notifyUser(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text62"));
+                        notifyUser(net.minecraft.client.resources.language.I18n.get("fmcbrowser.clipboard.image_copied"));
                     } catch (RuntimeException error) {
-                        MCBrowser.LOGGER.warn(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text63"), error);
-                        notifyUser(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text63"));
+                        MCBrowser.LOGGER.warn(net.minecraft.client.resources.language.I18n.get("fmcbrowser.clipboard.image_copy_failed"), error);
+                        notifyUser(net.minecraft.client.resources.language.I18n.get("fmcbrowser.clipboard.image_copy_failed"));
                     }
                 });
             } catch (Exception error) {
                 MCBrowser.LOGGER.warn("Não foi possível obter a imagem para a área de transferência", error);
-                notifyUser(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text63"));
+                notifyUser(net.minecraft.client.resources.language.I18n.get("fmcbrowser.clipboard.image_copy_failed"));
             }
         });
     }
