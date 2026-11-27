@@ -1,37 +1,41 @@
-# MCBrowser — NeoForge 1.21.1
+# FMC Browser — NeoForge 1.21.1
 
-Port do MCBrowser para o ambiente FutureMC:
+FMC Browser is a fork of MCBrowser adapted for FutureMC. This is an experimental version and may contain bugs.
 
-Este projeto é um fork experimental do MCBrowser e pode conter bugs.
+## Requirements
 
 - Minecraft 1.21.1
 - NeoForge 21.1.266
 - Java 21
-- Rinku NeoForge 3.0.4-1.21.1 (obrigatório, somente no cliente)
+- Rinku NeoForge 3.0.4-1.21.1, installed on the client
 
-O arquivo produzido é `build/libs/fmc-browser-1.0.0-neoforge-1.21.1.jar`. Instale-o no diretório `mods` de cada cliente, ao lado de `rinku-neoforge-3.0.4-1.21.1.jar`. Não instale nenhum dos dois no servidor.
+Install `fmc-browser-1.0.0-neoforge-1.21.1.jar` and `rinku-neoforge-3.0.4-1.21.1.jar` in each client's `mods` directory. Neither mod should be installed on the server.
 
-## Uso
+## Usage
 
-- `/browser` ou `/br` abre o navegador.
-- `/browser url <endereço>` abre o endereço em uma nova aba.
-- `/browser close` fecha as abas em memória.
-- `/wiki` abre a Minecraft Wiki.
+- `/browser` or `/br` opens the browser.
+- `/browser url <address>` opens an address in a new tab.
+- `/browser close` closes the tabs held in memory.
+- `/wiki` opens the Minecraft Wiki.
 
-O navegador aparece em janelas sobre o jogo. Arraste a barra superior para mover uma janela e o puxador no canto inferior direito para redimensioná-la. O `+` na barra superior abre outra janela; o `+` na faixa de abas ou `Ctrl+T` abre uma aba na janela ativa. `Ctrl+Tab` abre o navegador ou alterna entre janelas abertas; o atalho pode ser alterado nos controles do Minecraft. `Ctrl+Page Up/Down` ou a roda do mouse sobre a faixa alterna entre abas. O `×` de cada aba fecha apenas a aba; o `×` da janela fecha suas abas. `Esc` fecha o overlay mantendo as janelas abertas em memória.
+Browser windows appear over the game. Drag the title bar to move a window and the handle in the bottom-right corner to resize it. The `+` on the title bar opens another window; the `+` on the tab bar or `Ctrl+T` opens a tab in the active window. `Ctrl+Tab` opens the browser or cycles through open windows; this shortcut can be changed in Minecraft's controls. Use `Ctrl+Page Up/Down` or the mouse wheel over the tab bar to switch tabs. A tab's `×` closes only that tab, while the window's `×` closes its tabs. `Esc` closes the overlay while keeping the windows in memory.
 
-Na barra de endereço, clique e arraste para selecionar texto; duplo clique seleciona uma palavra. Use Enter ou o botão à direita para navegar. O botão junto ao `×` maximiza ou restaura a janela. Quando o Chromium relata uma falha de rede na página principal, uma tela de erro exibe o código e permite tentar novamente.
+Click and drag in the address bar to select text, or double-click to select a word. Press Enter or use the button on the right to navigate. The button next to the window's `×` maximizes or restores it. When Chromium reports a network error on the main page, an error screen displays the code and offers a retry.
 
-Links HTTP(S) clicados no chat abrem na última aba ativa; se não houver nenhuma, uma nova janela é criada. As opções de links e confirmação do Minecraft são respeitadas. O botão `Externo` abre a página atual no navegador do sistema, útil quando um site não aceita o Chromium integrado ou exige verificações incompatíveis.
+HTTP(S) links clicked in chat open in the last active tab; if there is none, a new window is created. Minecraft's link and confirmation settings are respected. The `External` button opens the current page in the system browser, which can help when a site does not support the embedded Chromium browser.
 
-As opções do cliente ficam em `config/fmcbrowser-client.toml`; não requer Cloth Config nem Fabric API. Por segurança, downloads, persistência de cookies e abertura de aplicativos externos vêm desativados. Mensagens do servidor podem usar a inserção `open-prompt` em links para exibir a confirmação.
+Client options are stored in `config/fmcbrowser-client.toml`; Cloth Config and Fabric API are not required. Downloads, cookie persistence, and opening external applications are disabled by default. Server messages can use the `open-prompt` insertion on links to display a confirmation.
 
-## Compilar
+## Building
 
-O projeto já contém as dependências de compilação do Rinku. Com Java 21 configurado:
+The project includes its Rinku compilation dependencies. With Java 21 configured, run:
 
 ```powershell
 ./gradlew.bat build
 ```
 
-O Rinku não é embutido no JAR final; mantenha a dependência como um mod separado para que as atualizações de Chromium continuem independentes.
+The output is `build/libs/fmc-browser-1.0.0-neoforge-1.21.1.jar`. Rinku is not bundled in the final JAR and must be installed separately.
+
+## Acknowledgements
+
+Thanks to the contributors to MCBrowser, on which this fork is based; Keksuccino and the Rinku contributors for the browser integration; the NeoForge team for the modding platform; the Chromium and Chromium Embedded Framework contributors for the browser engine; and Gerrit Halfmann for Pixelarticons. The included Pixelarticons license is available in `src/main/resources/assets/mcbrowser/textures/gui/pixelarticons/LICENSE.txt`.
