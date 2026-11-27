@@ -1,4 +1,4 @@
-# FMC Browser — NeoForge 1.21.1
+# FMC Browser - NeoForge 1.21.1
 
 FMC Browser is a fork of MCBrowser adapted for FutureMC. This is an experimental version and may contain bugs.
 
@@ -18,9 +18,9 @@ Install `fmc-browser-1.0.0-neoforge-1.21.1.jar` and `rinku-neoforge-3.0.4-1.21.1
 - `/browser close` closes the tabs held in memory.
 - `/wiki` opens the Minecraft Wiki.
 
-Browser windows appear over the game. Drag the title bar to move a window and the handle in the bottom-right corner to resize it. The `+` on the title bar opens another window; the `+` on the tab bar or `Ctrl+T` opens a tab in the active window. `Ctrl+Tab` opens the browser or cycles through open windows; this shortcut can be changed in Minecraft's controls. Use `Ctrl+Page Up/Down` or the mouse wheel over the tab bar to switch tabs. A tab's `×` closes only that tab, while the window's `×` closes its tabs. `Esc` closes the overlay while keeping the windows in memory.
+Browser windows appear over the game. Drag the title bar to move a window and the handle in the bottom-right corner to resize it. The `+` on the title bar opens another window; the `+` on the tab bar or `Ctrl+T` opens a tab in the active window. `Ctrl+Tab` opens the browser or cycles through open windows; this shortcut can be changed in Minecraft's controls. Use `Ctrl+Page Up/Down` or the mouse wheel over the tab bar to switch tabs. A tab's close button closes only that tab, while the window's close button closes its tabs. `Esc` closes the overlay while keeping the windows in memory.
 
-Click and drag in the address bar to select text, or double-click to select a word. Press Enter or use the button on the right to navigate. The button next to the window's `×` maximizes or restores it. When Chromium reports a network error on the main page, an error screen displays the code and offers a retry.
+Click and drag in the address bar to select text, or double-click to select a word. Press Enter or use the button on the right to navigate. The button next to the window's close button maximizes or restores it. When Chromium reports a network error on the main page, an error screen displays the code and offers a retry.
 
 HTTP(S) links clicked in chat open in the last active tab; if there is none, a new window is created. Minecraft's link and confirmation settings are respected. The `External` button opens the current page in the system browser, which can help when a site does not support the embedded Chromium browser.
 
