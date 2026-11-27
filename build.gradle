@@ -1,0 +1,24 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+group = 'br.com.futuremc.browser'
+version = "1.0.0-neoforge-${project.minecraft_version}"
+
+base { archivesName = 'fmc-browser' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neoforge_version
+    runs { client { client() } }
+    mods { mcbrowser { sourceSet(sourceSets.main) } }
+}
+
+dependencies {
+    // The API is extracted from the official Rinku mod JAR. Rinku remains a separate mod.
+    compileOnly files('libs/rinku-api-3.0.4-1.21.1.jar')
+    runtimeOnly files('libs/rinku-api-3.0.4-1.21.1.jar')
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

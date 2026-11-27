@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "br.com.futuremc.browser.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CefUtilMixin",
+    "UtilOperatingSystemMixin"
+  ],
+  "client": [
+    "MinecraftClientMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

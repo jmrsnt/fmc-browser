@@ -1,0 +1,7 @@
+# Project exclude paths
+/.gradle/
+/build/
+/.idea/
+/dependencies/
+/run/
+/hs_err_pid*.log
