@@ -26,6 +26,24 @@ HTTP(S) links clicked in chat open in the last active tab; if there is none, a n
 
 Client options are stored in `config/fmcbrowser-client.toml`; Cloth Config and Fabric API are not required. Downloads, cookie persistence, and opening external applications are disabled by default. Server messages can use the `open-prompt` insertion on links to display a confirmation.
 
+## Screenshots
+
+Browse the Minecraft Wiki without leaving the game:
+
+![Minecraft Wiki open in FMC Browser](docs/screenshots/minecraft-wiki.png)
+
+Open multiple tabs within the same window:
+
+![Multiple browser tabs](docs/screenshots/browser-tabs.png)
+
+Use the context menu to open or copy links and images:
+
+![Browser context menu](docs/screenshots/context-menu.png)
+
+Keep multiple browser windows open at the same time:
+
+![Two browser windows open in Minecraft](docs/screenshots/multiple-windows.png)
+
 ## Building
 
 The project includes its Rinku compilation dependencies. With Java 21 configured, run:
