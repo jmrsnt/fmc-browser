@@ -56,4 +56,15 @@ The output is `build/libs/fmc-browser-1.0.0-neoforge-1.21.1.jar`. Rinku is not b
 
 ## Acknowledgements
 
-Thanks to the contributors to MCBrowser, on which this fork is based; Keksuccino and the Rinku contributors for the browser integration; the NeoForge team for the modding platform; the Chromium and Chromium Embedded Framework contributors for the browser engine; and Gerrit Halfmann for Pixelarticons. The included Pixelarticons license is available in `src/main/resources/assets/mcbrowser/textures/gui/pixelarticons/LICENSE.txt`.
+Thanks to the people and projects whose work made FMC Browser possible:
+
+| People or project | Contribution |
+| --- | --- |
+| MCBrowser contributors | The original browser mod on which this fork is based. |
+| [Keksuccino](https://github.com/Keksuccino) and Rinku contributors | Rinku browser integration. |
+| [NeoForged team](https://github.com/neoforged) | The NeoForge modding platform. |
+| [Chromium contributors](https://www.chromium.org/Home/) | The Chromium browser engine. |
+| [Chromium Embedded Framework contributors](https://github.com/chromiumembedded/cef) | The framework for embedding Chromium. |
+| [Gerrit Halfmann](https://github.com/halfmage) | [Pixelarticons](https://github.com/halfmage/pixelarticons), used for browser icons. |
+
+The included Pixelarticons license is available in `src/main/resources/assets/mcbrowser/textures/gui/pixelarticons/LICENSE.txt`.
