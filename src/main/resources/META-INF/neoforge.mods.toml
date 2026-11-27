@@ -3,29 +3,29 @@ loaderVersion="[4,)"
 license="MIT"
 
 [[mods]]
-modId="mcbrowser"
+modId="fmcbrowser"
 version="${file.jarVersion}"
-displayName="MCBrowser"
+displayName="FMC Browser"
 authors="Jackson Santos"
 displayURL="https://github.com/jmrsnt/fmc-browser"
 description='''Internet Browser For Block Game'''
 logoFile="assets/mcbrowser/icon.png"
 
-[[dependencies.mcbrowser]]
+[[dependencies.fmcbrowser]]
 modId="neoforge"
 type="required"
 versionRange="[21.1.266,)"
 ordering="NONE"
 side="CLIENT"
 
-[[dependencies.mcbrowser]]
+[[dependencies.fmcbrowser]]
 modId="minecraft"
 type="required"
 versionRange="[1.21.1,1.22)"
 ordering="NONE"
 side="CLIENT"
 
-[[dependencies.mcbrowser]]
+[[dependencies.fmcbrowser]]
 modId="rinku"
 type="required"
 versionRange="[3.0.4,4)"

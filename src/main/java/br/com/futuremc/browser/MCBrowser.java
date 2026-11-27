@@ -39,7 +39,7 @@ import org.lwjgl.glfw.GLFW;
 
 @Mod(MCBrowser.MOD_ID)
 public final class MCBrowser {
-    public static final String MOD_ID = "mcbrowser";
+    public static final String MOD_ID = "fmcbrowser";
     public static final Logger LOGGER = LogUtils.getLogger();
     public static final KeyMapping BROWSER_KEY = new KeyMapping("key.mcbrowser.open", KeyConflictContext.UNIVERSAL,
         KeyModifier.CONTROL, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_TAB, "key.categories.mcbrowser");
@@ -113,13 +113,13 @@ public final class MCBrowser {
         }
     }
 
-    private static final String DIRECT_LINK = "abrir-direto";
+    private static final String PROMPT_LINK = "open-prompt";
 
     private static String findDirectUrl(Component component, String insertion) {
         String marked = component.getStyle().getInsertion();
         if (marked != null) insertion = marked;
         ClickEvent click = component.getStyle().getClickEvent();
-        if (DIRECT_LINK.equals(insertion) && click != null && click.getAction() == ClickEvent.Action.OPEN_URL) return click.getValue();
+        if (PROMPT_LINK.equals(insertion) && click != null && click.getAction() == ClickEvent.Action.OPEN_URL) return click.getValue();
         for (Component child : component.getSiblings()) {
             String url = findDirectUrl(child, insertion);
             if (url != null) return url;
@@ -173,7 +173,7 @@ public final class MCBrowser {
         if (Rinku.isInitialized()) return true;
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player != null) minecraft.player.displayClientMessage(
-            Component.literal("[MCBrowser] O Rinku ainda está inicializando. Aguarde e tente novamente."), false);
+            Component.literal(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text64")), false);
         return false;
     }
 

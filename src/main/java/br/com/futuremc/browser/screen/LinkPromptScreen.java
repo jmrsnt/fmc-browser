@@ -16,7 +16,7 @@ public final class LinkPromptScreen extends Screen {
     private static final ResourceLocation COPY = ResourceLocation.fromNamespaceAndPath("mcbrowser", "textures/gui/pixelarticons/copy.png");
     private static final ResourceLocation CLOSE = ResourceLocation.fromNamespaceAndPath("mcbrowser", "textures/gui/pixelarticons/close.png");
     private static final ResourceLocation LOCK = ResourceLocation.fromNamespaceAndPath("mcbrowser", "textures/gui/pixelarticons/lock.png");
-    private static final Component WARNING = Component.literal("Nunca abra links de pessoas desconhecidas!");
+    private static final Component WARNING = Component.translatable("fmcbrowser.ui.text1");
     private static final int CONTENT_WIDTH = 320;
 
     private final String url;
@@ -25,7 +25,7 @@ public final class LinkPromptScreen extends Screen {
     private boolean finished;
 
     public LinkPromptScreen(String url, BooleanConsumer callback) {
-        super(Component.literal("Abrir link"));
+        super(Component.literal(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text0")));
         this.url = url == null ? "" : url;
         this.callback = callback;
     }
@@ -67,15 +67,15 @@ public final class LinkPromptScreen extends Screen {
         int buttonWidth = 102;
         int gap = 7;
         int x = layout.left + (CONTENT_WIDTH - (buttonWidth * 3 + gap * 2)) / 2;
-        PromptButton open = addRenderableWidget(new PromptButton(x, layout.buttonsY, buttonWidth, Component.literal("Abrir"), OPEN, 14, true, button -> finish(true)));
-        copyButton = addRenderableWidget(new PromptButton(x + buttonWidth + gap, layout.buttonsY, buttonWidth, Component.literal("Copiar"), COPY, 14, false, button -> copy()));
-        addRenderableWidget(new PromptButton(x + (buttonWidth + gap) * 2, layout.buttonsY, buttonWidth, Component.literal("Não"), CLOSE, 13, false, button -> finish(false)));
+        PromptButton open = addRenderableWidget(new PromptButton(x, layout.buttonsY, buttonWidth, Component.literal(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text2")), OPEN, 14, true, button -> finish(true)));
+        copyButton = addRenderableWidget(new PromptButton(x + buttonWidth + gap, layout.buttonsY, buttonWidth, Component.literal(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text3")), COPY, 14, false, button -> copy()));
+        addRenderableWidget(new PromptButton(x + (buttonWidth + gap) * 2, layout.buttonsY, buttonWidth, Component.literal(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text4")), CLOSE, 13, false, button -> finish(false)));
         setInitialFocus(open);
     }
 
     private void copy() {
         if (minecraft != null) minecraft.keyboardHandler.setClipboard(url);
-        copyButton.setMessage(Component.literal("Copiado"));
+        copyButton.setMessage(Component.literal(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text5")));
     }
 
     private void finish(boolean open) {
@@ -107,8 +107,8 @@ public final class LinkPromptScreen extends Screen {
         super.render(g, mx, my, delta);
         Layout layout = layout();
         g.blit(LINK, layout.left - 12, layout.top + 4, 14, 14, 0F, 0F, 24, 24, 24, 24);
-        g.drawString(font, "Abrir link", layout.left + 6, layout.top + 7, 0xFFF5F5F5, false);
-        g.drawCenteredString(font, "Deseja mesmo abrir o site?", width / 2, layout.contentTop, 0xFFFFFFFF);
+        g.drawString(font, net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text0"), layout.left + 6, layout.top + 7, 0xFFF5F5F5, false);
+        g.drawCenteredString(font, net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text6"), width / 2, layout.contentTop, 0xFFFFFFFF);
         int lineY = layout.urlTop + 4;
         for (String line : urlLines()) {
             g.drawString(font, line, layout.left + 8, lineY, 0xFF191C20, false);

@@ -133,7 +133,7 @@ public final class BrowserScreen extends Screen {
         for (BrowserWindow window : WINDOWS) {
             if (window.maximized) { window.x = 0; window.y = 0; window.width = width; window.height = height; }
             clamp(window);
-            window.address = new EditBox(font, 0, 0, 100, 16, Component.literal("Endereço"));
+            window.address = new EditBox(font, 0, 0, 100, 16, Component.literal(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text7")));
             window.address.setMaxLength(2048);
             window.address.setBordered(false);
             window.address.setTextShadow(false);
@@ -288,35 +288,35 @@ public final class BrowserScreen extends Screen {
         int flags = menu.editFlags();
         if (link != null && !link.isBlank()) {
             boolean webLink = link.startsWith("http://") || link.startsWith("https://");
-            items.add(new MenuItem("open", "Abrir link em nova aba", webLink));
-            items.add(new MenuItem("openWindow", "Abrir link em novo navegador", webLink));
-            items.add(new MenuItem("copyLink", "Copiar link", true));
+            items.add(new MenuItem("open", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text8"), webLink));
+            items.add(new MenuItem("openWindow", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text9"), webLink));
+            items.add(new MenuItem("copyLink", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text10"), true));
         }
         String image = menu.image();
         if (image != null && !image.isBlank()) {
             boolean available = image.startsWith("http://") || image.startsWith("https://") || image.startsWith("data:") || image.startsWith("blob:");
             boolean copyable = !image.startsWith("blob:") && available;
-            items.add(new MenuItem("openImage", "Abrir imagem em nova aba", available));
-            items.add(new MenuItem("saveImage", "Salvar imagem como...", available));
-            items.add(new MenuItem("copyImage", "Copiar imagem", copyable));
-            items.add(new MenuItem("copyImageLink", "Copiar link da imagem", true));
+            items.add(new MenuItem("openImage", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text11"), available));
+            items.add(new MenuItem("saveImage", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text12"), available));
+            items.add(new MenuItem("copyImage", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text13"), copyable));
+            items.add(new MenuItem("copyImageLink", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text14"), true));
         }
         if (menu.editable()) {
-            items.add(new MenuItem("undo", "Desfazer", (flags & EditStateFlags.CM_EDITFLAG_CAN_UNDO) != 0));
-            items.add(new MenuItem("redo", "Refazer", (flags & EditStateFlags.CM_EDITFLAG_CAN_REDO) != 0));
-            items.add(new MenuItem("cut", "Recortar", (flags & EditStateFlags.CM_EDITFLAG_CAN_CUT) != 0));
-            items.add(new MenuItem("copy", "Copiar", (flags & EditStateFlags.CM_EDITFLAG_CAN_COPY) != 0));
-            items.add(new MenuItem("paste", "Colar", (flags & EditStateFlags.CM_EDITFLAG_CAN_PASTE) != 0));
-            items.add(new MenuItem("delete", "Excluir", (flags & EditStateFlags.CM_EDITFLAG_CAN_DELETE) != 0));
-            items.add(new MenuItem("selectAll", "Selecionar tudo", (flags & EditStateFlags.CM_EDITFLAG_CAN_SELECT_ALL) != 0));
+            items.add(new MenuItem("undo", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text15"), (flags & EditStateFlags.CM_EDITFLAG_CAN_UNDO) != 0));
+            items.add(new MenuItem("redo", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text16"), (flags & EditStateFlags.CM_EDITFLAG_CAN_REDO) != 0));
+            items.add(new MenuItem("cut", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text17"), (flags & EditStateFlags.CM_EDITFLAG_CAN_CUT) != 0));
+            items.add(new MenuItem("copy", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text3"), (flags & EditStateFlags.CM_EDITFLAG_CAN_COPY) != 0));
+            items.add(new MenuItem("paste", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text18"), (flags & EditStateFlags.CM_EDITFLAG_CAN_PASTE) != 0));
+            items.add(new MenuItem("delete", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text19"), (flags & EditStateFlags.CM_EDITFLAG_CAN_DELETE) != 0));
+            items.add(new MenuItem("selectAll", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text20"), (flags & EditStateFlags.CM_EDITFLAG_CAN_SELECT_ALL) != 0));
         } else if (selection != null && !selection.isBlank()) {
-            items.add(new MenuItem("copy", "Copiar", true));
-            items.add(new MenuItem("search", "Pesquisar seleção", true));
+            items.add(new MenuItem("copy", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text3"), true));
+            items.add(new MenuItem("search", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text21"), true));
         } else if ((link == null || link.isBlank()) && (image == null || image.isBlank())) {
-            items.add(new MenuItem("back", "Voltar", w.tab.browser().canGoBack()));
-            items.add(new MenuItem("forward", "Avançar", w.tab.browser().canGoForward()));
-            items.add(new MenuItem("reload", "Recarregar", true));
-            items.add(new MenuItem("copyPage", "Copiar endereço da página", true));
+            items.add(new MenuItem("back", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text22"), w.tab.browser().canGoBack()));
+            items.add(new MenuItem("forward", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text23"), w.tab.browser().canGoForward()));
+            items.add(new MenuItem("reload", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text24"), true));
+            items.add(new MenuItem("copyPage", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text25"), true));
         }
         return items;
     }
@@ -326,9 +326,9 @@ public final class BrowserScreen extends Screen {
         boolean hasText = !w.address.getValue().isEmpty();
         String clipboard = Minecraft.getInstance().keyboardHandler.getClipboard();
         boolean canPaste = clipboard != null && !clipboard.isEmpty();
-        return List.of(new MenuItem("cut", "Recortar", selected), new MenuItem("copy", "Copiar", selected),
-                new MenuItem("paste", "Colar", canPaste), new MenuItem("pasteGo", "Colar e acessar", canPaste),
-                new MenuItem("delete", "Excluir", selected), new MenuItem("selectAll", "Selecionar tudo", hasText));
+        return List.of(new MenuItem("cut", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text17"), selected), new MenuItem("copy", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text3"), selected),
+                new MenuItem("paste", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text18"), canPaste), new MenuItem("pasteGo", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text26"), canPaste),
+                new MenuItem("delete", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text19"), selected), new MenuItem("selectAll", net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text20"), hasText));
     }
 
     private int addressMenuX() { return Math.max(0, Math.min(addressMenu.x(), width - MENU_WIDTH)); }
@@ -438,12 +438,12 @@ public final class BrowserScreen extends Screen {
         ResourceLocation compass = ResourceLocation.fromNamespaceAndPath("mcbrowser", "textures/gui/pixelarticons/compass.png");
         graphics.blit(compass, w.x + 8, w.y + 4, 14, 14, 0F, 0F, 24, 24, 24, 24);
         int titleX = w.x + 27;
-        graphics.drawString(font, "Navegador", titleX, w.y + 7, 0xFFF5F5F5, false);
+        graphics.drawString(font, net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text27"), titleX, w.y + 7, 0xFFF5F5F5, false);
         int externalLeft = externalButtonLeft(w);
         graphics.fill(externalLeft, w.y + 3, w.x + w.width - 68, w.y + 20, 0xFF51575C);
         ResourceLocation externalIcon = ResourceLocation.fromNamespaceAndPath("mcbrowser", "textures/gui/pixelarticons/external-link.png");
         graphics.blit(externalIcon, externalLeft + 5, w.y + 5, 12, 12, 0F, 0F, 24, 24, 24, 24);
-        graphics.drawString(font, "Externo", externalLeft + 21, w.y + 7, 0xFFFFFFFF, false);
+        graphics.drawString(font, net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text28"), externalLeft + 21, w.y + 7, 0xFFFFFFFF, false);
         drawIconButton(graphics, w.x + w.width - 65, w.y + 3, "plus", false);
         drawIconButton(graphics, w.x + w.width - 44, w.y + 3, w.maximized ? "collapse" : "expand", false);
         drawIconButton(graphics, w.x + w.width - 23, w.y + 3, "close", true);
@@ -539,31 +539,31 @@ public final class BrowserScreen extends Screen {
         g.fill(w.x + 2, w.y + TITLE, w.x + w.width - 2, w.y + w.height - 3, 0xA0000000);
         g.fill(x, y, x + dw, y + 130, 0xFF15181B);
         g.fill(x + 2, y + 2, x + dw - 2, y + 128, 0xFF373E42);
-        g.drawString(font, "Permissão de mídia", x + 10, y + 8, 0xFFFFFFFF, false);
-        String origin = permission.origin() == null ? "Origem desconhecida" : permission.origin();
+        g.drawString(font, net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text29"), x + 10, y + 8, 0xFFFFFFFF, false);
+        String origin = permission.origin() == null ? net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text30") : permission.origin();
         boolean originFits = mediaOriginFits(w, permission);
         g.drawString(font, originFits ? origin : font.plainSubstrByWidth(origin, dw - 35) + "...", x + 10, y + 22, 0xFFBFC8CB, false);
         List<String> requested = new ArrayList<>();
-        if ((flags & CefMediaAccessPermissionTypes.CEF_MEDIA_PERMISSION_DEVICE_AUDIO_CAPTURE) != 0) requested.add("microfone");
-        if ((flags & CefMediaAccessPermissionTypes.CEF_MEDIA_PERMISSION_DEVICE_VIDEO_CAPTURE) != 0) requested.add("câmera");
-        if ((flags & CefMediaAccessPermissionTypes.CEF_MEDIA_PERMISSION_DESKTOP_AUDIO_CAPTURE) != 0) requested.add("áudio da tela");
-        if ((flags & CefMediaAccessPermissionTypes.CEF_MEDIA_PERMISSION_DESKTOP_VIDEO_CAPTURE) != 0) requested.add("tela");
+        if ((flags & CefMediaAccessPermissionTypes.CEF_MEDIA_PERMISSION_DEVICE_AUDIO_CAPTURE) != 0) requested.add(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text31"));
+        if ((flags & CefMediaAccessPermissionTypes.CEF_MEDIA_PERMISSION_DEVICE_VIDEO_CAPTURE) != 0) requested.add(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text32"));
+        if ((flags & CefMediaAccessPermissionTypes.CEF_MEDIA_PERMISSION_DESKTOP_AUDIO_CAPTURE) != 0) requested.add(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text33"));
+        if ((flags & CefMediaAccessPermissionTypes.CEF_MEDIA_PERMISSION_DESKTOP_VIDEO_CAPTURE) != 0) requested.add(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text34"));
         int lineY = y + 38;
-        for (var line : font.split(Component.literal("Solicita acesso a: " + String.join(", ", requested)), dw - 20)) {
+        for (var line : font.split(Component.literal(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text35") + String.join(", ", requested)), dw - 20)) {
             if (lineY >= y + 58) break;
             g.drawString(font, line, x + 10, lineY, 0xFFF2F2F2, false); lineY += 10;
         }
         boolean screen = (flags & (CefMediaAccessPermissionTypes.CEF_MEDIA_PERMISSION_DESKTOP_AUDIO_CAPTURE | CefMediaAccessPermissionTypes.CEF_MEDIA_PERMISSION_DESKTOP_VIDEO_CAPTURE)) != 0;
-        String warning = !originFits ? "Origem longa ou inválida: acesso bloqueado." : screen ? "Sua tela pode ser compartilhada inteira. Não há seletor de janela ou monitor." : "Permitir acesso somente nesta solicitação?";
+        String warning = !originFits ? net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text36") : screen ? net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text37") : net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text38");
         int warningY = y + 62;
         for (var line : font.split(Component.literal(warning), dw - 20)) {
             if (warningY >= y + 100) break;
             g.drawString(font, line, x + 10, warningY, 0xFFFFD588, false); warningY += 10;
         }
         g.fill(x + dw - 134, y + 106, x + dw - 72, y + 122, 0xFF596167);
-        g.drawCenteredString(font, "Negar", x + dw - 103, y + 110, 0xFFFFFFFF);
+        g.drawCenteredString(font, net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text39"), x + dw - 103, y + 110, 0xFFFFFFFF);
         g.fill(x + dw - 66, y + 106, x + dw - 10, y + 122, originFits ? 0xFF597E69 : 0xFF44484B);
-        g.drawCenteredString(font, "Permitir", x + dw - 38, y + 110, originFits ? 0xFFFFFFFF : 0xFF9C9C9C);
+        g.drawCenteredString(font, net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text40"), x + dw - 38, y + 110, originFits ? 0xFFFFFFFF : 0xFF9C9C9C);
     }
 
     private void prepareDialog(BrowserWindow w, BrowserImpl.Dialog dialog) {
@@ -573,7 +573,7 @@ public final class BrowserScreen extends Screen {
         w.address.setFocused(false);
         w.prompt = null;
         if (dialog.type() == JSDialogType.JSDIALOGTYPE_PROMPT) {
-            w.prompt = new EditBox(font, dialogX(w) + 12, dialogY(w, dialog) + 77, dialogWidth(w) - 24, 18, Component.literal("Resposta"));
+            w.prompt = new EditBox(font, dialogX(w) + 12, dialogY(w, dialog) + 77, dialogWidth(w) - 24, 18, Component.literal(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text41")));
             w.prompt.setMaxLength(4096);
             w.prompt.setValue(dialog.defaultText() == null ? "" : dialog.defaultText());
             w.prompt.setFocused(true);
@@ -586,7 +586,7 @@ public final class BrowserScreen extends Screen {
         g.fill(w.x + 2, w.y + TITLE, w.x + w.width - 2, w.y + w.height - 3, 0xA0000000);
         g.fill(x, y, x + dw, y + dh, 0xFF15181B);
         g.fill(x + 2, y + 2, x + dw - 2, y + dh - 2, 0xFF373E42);
-        String title = dialog.type() == JSDialogType.JSDIALOGTYPE_ALERT ? "Alerta" : dialog.type() == JSDialogType.JSDIALOGTYPE_CONFIRM ? "Confirmação" : "Solicitação";
+        String title = dialog.type() == JSDialogType.JSDIALOGTYPE_ALERT ? net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text42") : dialog.type() == JSDialogType.JSDIALOGTYPE_CONFIRM ? net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text43") : net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text44");
         g.drawString(font, title, x + 10, y + 8, 0xFFFFFFFF, false);
         String origin = dialog.origin() == null ? "" : dialog.origin();
         g.drawString(font, font.plainSubstrByWidth(origin, dw - 20), x + 10, y + 22, 0xFFBFC8CB, false);
@@ -606,7 +606,7 @@ public final class BrowserScreen extends Screen {
         g.drawCenteredString(font, "OK", x + dw - 36, by + 4, 0xFFFFFFFF);
         if (dialog.type() != JSDialogType.JSDIALOGTYPE_ALERT) {
             g.fill(x + dw - 124, by, x + dw - 68, by + 16, 0xFF596167);
-            g.drawCenteredString(font, "Cancelar", x + dw - 96, by + 4, 0xFFFFFFFF);
+            g.drawCenteredString(font, net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text45"), x + dw - 96, by + 4, 0xFFFFFFFF);
         }
     }
 
@@ -627,11 +627,11 @@ public final class BrowserScreen extends Screen {
         g.enableScissor(left, top, left + w.pageWidth(), top + w.pageHeight());
         g.fill(left, top, left + w.pageWidth(), top + w.pageHeight(), 0xFF25272B);
         g.drawCenteredString(font, ":(", center, y, 0xFFBBC2C7);
-        g.drawCenteredString(font, "Não foi possível acessar esta página", center, y + 20, 0xFFF2F3F3);
-        g.drawCenteredString(font, "Verifique o endereço e sua conexão.", center, y + 36, 0xFFB4BEC4);
+        g.drawCenteredString(font, net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text46"), center, y + 20, 0xFFF2F3F3);
+        g.drawCenteredString(font, net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text47"), center, y + 36, 0xFFB4BEC4);
         g.drawCenteredString(font, error.code(), center, y + 51, 0xFF89939A);
         g.fill(center - 46, y + 68, center + 46, y + 88, 0xFF416E91);
-        g.drawCenteredString(font, "Tentar novamente", center, y + 74, 0xFFFFFFFF);
+        g.drawCenteredString(font, net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text48"), center, y + 74, 0xFFFFFFFF);
         g.disableScissor();
     }
 
@@ -659,19 +659,19 @@ public final class BrowserScreen extends Screen {
     private static boolean hit(double x, double y, int bx, int by, int width, int height) { return x >= bx && y >= by && x < bx + width && y < by + height; }
 
     private String tooltipAt(BrowserWindow w, int x, int y) {
-        if (hit(x, y, w.x + w.width - 23, w.y + 3, 17, 17)) return "Fechar navegador";
-        if (hit(x, y, w.x + w.width - 44, w.y + 3, 17, 17)) return w.maximized ? "Restaurar tamanho" : "Maximizar";
-        if (hit(x, y, w.x + w.width - 65, w.y + 3, 17, 17)) return "Novo navegador";
+        if (hit(x, y, w.x + w.width - 23, w.y + 3, 17, 17)) return net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text49");
+        if (hit(x, y, w.x + w.width - 44, w.y + 3, 17, 17)) return w.maximized ? net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text50") : net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text51");
+        if (hit(x, y, w.x + w.width - 65, w.y + 3, 17, 17)) return net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text52");
         int extLeft = externalButtonLeft(w);
-        if (hit(x, y, extLeft, w.y + 3, w.x + w.width - 68 - extLeft, 17)) return "Abrir no navegador externo";
-        if (hit(x, y, w.x + w.width - 20, w.y + w.height - FOOTER, 20, FOOTER)) return "Arraste para redimensionar";
+        if (hit(x, y, extLeft, w.y + 3, w.x + w.width - 68 - extLeft, 17)) return net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text53");
+        if (hit(x, y, w.x + w.width - 20, w.y + w.height - FOOTER, 20, FOOTER)) return net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text54");
         int count = visibleTabCount(w);
         int tabWidth = tabWidth(w);
-        if (hasHiddenTabs(w) && hit(x, y, tabMenuButtonX(w), w.y + TAB_BUTTON_Y, TAB_BUTTON_SIZE, TAB_BUTTON_SIZE)) return "Mostrar abas ocultas";
-        if (hit(x, y, tabStartX(w) + count * tabWidth, w.y + TAB_BUTTON_Y, TAB_BUTTON_SIZE, TAB_BUTTON_SIZE)) return "Adicionar aba";
+        if (hasHiddenTabs(w) && hit(x, y, tabMenuButtonX(w), w.y + TAB_BUTTON_Y, TAB_BUTTON_SIZE, TAB_BUTTON_SIZE)) return net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text55");
+        if (hit(x, y, tabStartX(w) + count * tabWidth, w.y + TAB_BUTTON_Y, TAB_BUTTON_SIZE, TAB_BUTTON_SIZE)) return net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text56");
         for (int i = 0; i < count; i++) {
             int tabX = tabStartX(w) + i * tabWidth;
-            if (hit(x, y, tabX + tabWidth - 17, w.y + TAB_BUTTON_Y, TAB_BUTTON_SIZE, TAB_BUTTON_SIZE)) return "Fechar aba";
+            if (hit(x, y, tabX + tabWidth - 17, w.y + TAB_BUTTON_Y, TAB_BUTTON_SIZE, TAB_BUTTON_SIZE)) return net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text57");
             if (hit(x, y, tabX, w.y + TAB_TOP, tabWidth - 17, TITLE - TAB_TOP)) {
                 TabHolder tab = w.tabs.get(firstVisibleTab(w) + i);
                 String title = tabTitle(tab);
@@ -679,24 +679,24 @@ public final class BrowserScreen extends Screen {
             }
         }
         int barY = w.y + TITLE + TABBAR + 4;
-        if (hit(x, y, w.x + 5, barY, 17, 17)) return "Página inicial";
-        if (hit(x, y, w.x + 25, barY, 17, 17)) return "Voltar";
-        if (hit(x, y, w.x + 45, barY, 17, 17)) return "Avançar";
-        if (hit(x, y, w.x + 65, barY, 17, 17)) return "Recarregar página";
-        if (hit(x, y, w.x + w.width - 23, barY, 17, 17)) return "Acessar endereço";
+        if (hit(x, y, w.x + 5, barY, 17, 17)) return net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text58");
+        if (hit(x, y, w.x + 25, barY, 17, 17)) return net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text22");
+        if (hit(x, y, w.x + 45, barY, 17, 17)) return net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text23");
+        if (hit(x, y, w.x + 65, barY, 17, 17)) return net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text59");
+        if (hit(x, y, w.x + w.width - 23, barY, 17, 17)) return net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text60");
         return null;
     }
 
     private int externalButtonLeft(BrowserWindow window) {
-        return window.x + window.width - 68 - (21 + font.width("Externo") + 6);
+        return window.x + window.width - 68 - (21 + font.width(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text28")) + 6);
     }
 
     private static String tabTitle(TabHolder tab) {
         String title = tab.title();
-        return "New tab".equals(title) ? "Nova aba" : title;
+        return "New tab".equals(title) ? net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text61") : title;
     }
 
-    private int tabStartX(BrowserWindow window) { return window.x + 27 + font.width("Navegador") + 10; }
+    private int tabStartX(BrowserWindow window) { return window.x + 27 + font.width(net.minecraft.client.resources.language.I18n.get("fmcbrowser.ui.text27")) + 10; }
     private int tabWidth(BrowserWindow window) { return Math.min(TAB_WIDTH, Math.max(30, externalButtonLeft(window) - tabStartX(window) - 36)); }
     private int visibleTabCount(BrowserWindow window) {
         int space = externalButtonLeft(window) - tabStartX(window) - TAB_BUTTON_SIZE - 1;

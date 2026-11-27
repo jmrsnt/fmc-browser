@@ -12,7 +12,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 neoForge {
     version = project.neoforge_version
     runs { client { client() } }
-    mods { mcbrowser { sourceSet(sourceSets.main) } }
+    mods { fmcbrowser { sourceSet(sourceSets.main) } }
 }
 
 dependencies {

@@ -1,6 +1,8 @@
 # MCBrowser — NeoForge 1.21.1
 
-Port do [MCBrowser](https://github.com/Blobanium/MCBrowser) para o ambiente FutureMC:
+Port do MCBrowser para o ambiente FutureMC:
+
+Este projeto é um fork experimental do MCBrowser e pode conter bugs.
 
 - Minecraft 1.21.1
 - NeoForge 21.1.266
@@ -22,7 +24,7 @@ Na barra de endereço, clique e arraste para selecionar texto; duplo clique sele
 
 Links HTTP(S) clicados no chat abrem na última aba ativa; se não houver nenhuma, uma nova janela é criada. As opções de links e confirmação do Minecraft são respeitadas. O botão `Externo` abre a página atual no navegador do sistema, útil quando um site não aceita o Chromium integrado ou exige verificações incompatíveis.
 
-As opções do cliente ficam em `config/mcbrowser-client.toml`; não requer Cloth Config nem Fabric API. Por segurança, downloads, persistência de cookies e abertura de aplicativos externos vêm desativados.
+As opções do cliente ficam em `config/fmcbrowser-client.toml`; não requer Cloth Config nem Fabric API. Por segurança, downloads, persistência de cookies e abertura de aplicativos externos vêm desativados. Mensagens do servidor podem usar a inserção `open-prompt` em links para exibir a confirmação.
 
 ## Compilar
 
